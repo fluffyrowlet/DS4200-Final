@@ -12,29 +12,37 @@
 <section class="hero">
   <p class="eyebrow">DS4200 Final Project</p>
   <h1>Paying for a Paycheck</h1>
-  <p class="lede">Is college worth what it costs? We compare what U.S. colleges cost with what their graduates go on to earn and owe, and look at how that trade-off changes across public, private nonprofit, and for-profit schools.</p>
+  <p class="lede">Does a more expensive college lead to a bigger paycheck? We compared what 3,815 U.S. colleges cost with what their graduates earn and owe, to find where college really pays off.</p>
 </section>
 
 <div class="stats">
   <div class="stat"><span class="stat-num">3,815</span><span class="stat-label">colleges analyzed</span></div>
   <div class="stat"><span class="stat-num">$18,832</span><span class="stat-label">median yearly net price</span></div>
   <div class="stat"><span class="stat-num">$46,973</span><span class="stat-label">median graduate earnings</span></div>
-  <div class="stat"><span class="stat-num">1.1 yrs</span><span class="stat-label">median payback time</span></div>
+  <div class="stat"><span class="stat-num">1.1 yrs</span><span class="stat-label">median years of pay to cover the degree</span></div>
 </div>
 
 <section>
-  <h2>The question</h2>
-  <p>College prices vary widely, and so do the paychecks that follow. A higher price doesn't always mean a better return. We want to help students and families see which kinds of schools give the most earnings for what they cost, and how long it takes graduates to earn that cost back.</p>
+  <h2>Why this matters</h2>
+  <p>Choosing a college is one of the biggest financial decisions most families make, and Americans now owe more than $1.6 trillion in student loans. Many students assume a higher price means a better return, but research suggests otherwise. Dale and Krueger (2002) found that students of similar ability earned about the same whether they attended more or less selective colleges. As college students ourselves, we wanted to test this with current data. We ask three questions. Does paying more lead to earning more? Which types of schools give graduates the most for what they cost? And does where you study change the answer?</p>
 </section>
 
 <section>
   <h2>The data</h2>
-  <p>We use the U.S. Department of Education's <a href="https://collegescorecard.ed.gov/data/">College Scorecard</a>. After cleaning, our dataset covers 3,815 colleges: 1,395 public, 1,068 private nonprofit, and 1,352 for-profit. Each school has its cost, its graduates' earnings and debt, and descriptive details such as state, main degree type, and size.</p>
+  <p>We combine two public datasets. The U.S. Department of Education's <a href="https://collegescorecard.ed.gov/data/">College Scorecard</a>gives each school's cost, graduate earnings,
+and debt. After removing U.S. territories and one extreme outlier, our cleaned dataset has 3,815 colleges: 1,395 public, 1,068 private
+nonprofit, and 1,352 for-profit. Each school also has descriptive details such as state, main degree type, and size. We add 2025 state
+GDP per capita from the <a href="https://www.bea.gov/data/gdp/gdp-state"> Bureau of Economic Analysis (BEA)</a>to compare tuition with each state's
+economy.</p>
   <dl class="terms">
     <dt>Net price</dt><dd>The average yearly cost after grants and scholarships. This is our main cost measure.</dd>
+    <dt>In-state tuition</dt><dd>The yearly sticker price of tuition and fees for in-state students, before aid. Used in Charts 4 to 6.</dd>
     <dt>Median earnings</dt><dd>The median salary of former students 10 years after they started at the school.</dd>
+    <dt>Median debt</dt><dd>The median federal loan debt students have when they leave the school.</dd>
+    <dt>Debt-to-earnings</dt><dd>Median debt divided by median earnings. Lower means debt is easier to manage.</dd>
     <dt>Payback years</dt><dd>Net price &times; program length (4 years for bachelor's schools, 2 for associate and certificate schools) &divide; median earnings. Roughly, how many years of a graduate's pay it would take to cover the full cost of the degree.</dd>
     <dt>Price tier</dt><dd>Schools split into four equal-sized groups by net price, from lowest to highest.</dd>
+    <dt>GDP per capita</dt><dd>Each state's economic output per person in 2025, from the BEA. Used in Chart 5.</dd>
   </dl>
   <p class="legend-row"><span class="swatch" style="background:#4c78a8"></span>Public <span class="swatch" style="background:#f58518"></span>Private nonprofit <span class="swatch" style="background:#e45756"></span>For-profit <span class="muted">These colors mean the same sector in every chart.</span></p>
 </section>
@@ -56,6 +64,6 @@
 <div class="pager"><span></span><a href="chart1.html">Start with Chart 1 &rarr;</a></div>
 
 </main>
-<footer class="site-footer"><div class="wrap">DS4200 · Sahil, Cade, and Ishaan · Data: U.S. Department of Education College Scorecard</div></footer>
+<footer class="site-footer"><div class="wrap">DS4200 · Sahil, Cade, and Ishaan · Data: U.S. Department of Education College Scorecard and Bureau of Economic Analysis</div></footer>
 </body>
 </html>
