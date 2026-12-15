@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Paying for a Paycheck</a><nav><a href="index.html" class=active>Home</a><a href="chart1.html">Chart 1</a><a href="chart2.html">Chart 2</a><a href="chart3.html">Chart 3</a><a href="chart4.html">Chart 4</a><a href="chart5.html">Chart 5</a><a href="chart6.html">Chart 6</a><a href="conclusion.html">Conclusion</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="index.html">Paying for a Paycheck</a><nav><a href="index.html" class=active>Home</a><a href="chart1.html">Costs</a><a href="chart2.html">Price vs Pay</a><a href="chart3.html">Payback</a><a href="chart4.html">State Map</a><a href="chart5.html">State Wealth</a><a href="chart6.html">Budget Tool</a><a href="conclusion.html">Conclusion</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
   <p class="eyebrow">DS4200 Final Project</p>
@@ -19,28 +19,24 @@
   <div class="stat"><span class="stat-num">3,815</span><span class="stat-label">colleges analyzed</span></div>
   <div class="stat"><span class="stat-num">$18,832</span><span class="stat-label">median yearly net price</span></div>
   <div class="stat"><span class="stat-num">$46,973</span><span class="stat-label">median graduate earnings</span></div>
-  <div class="stat"><span class="stat-num">1.1 yrs</span><span class="stat-label">median years of pay to cover the degree</span></div>
+  <div class="stat"><span class="stat-num">1.1 yrs</span><span class="stat-label">median years of full pay to cover the degree</span></div>
 </div>
 
 <section>
   <h2>Why this matters</h2>
-  <p>Choosing a college is one of the biggest financial decisions most families make, and Americans now owe more than $1.6 trillion in student loans. Many students assume a higher price means a better return, but research suggests otherwise. Dale and Krueger (2002) found that students of similar ability earned about the same whether they attended more or less selective colleges. As college students ourselves, we wanted to test this with current data. We ask three questions. Does paying more lead to earning more? Which types of schools give graduates the most for what they cost? And does where you study change the answer?</p>
+  <p>Choosing a college is one of the biggest financial decisions most families make, and Americans now owe more than $1.6 trillion in student loans. Many students assume a higher price means a better return, but research suggests otherwise. Dale and Krueger (2002) found that students of similar ability earned about the same whether they attended more or less selective colleges. As college students ourselves, we wanted to test this with current data. Our three tasks are: (1) find out whether paying more leads to earning more, (2) compare which types of schools give graduates the most for what they cost, and (3) see whether where you study changes the answer.</p>
 </section>
 
 <section>
   <h2>The data</h2>
-  <p>We combine two public datasets. The U.S. Department of Education's <a href="https://collegescorecard.ed.gov/data/">College Scorecard</a> gives each school's cost, graduate earnings,
-and debt. After removing U.S. territories and one extreme outlier, our cleaned dataset has 3,815 colleges: 1,395 public, 1,068 private
-nonprofit, and 1,352 for-profit. Each school also has descriptive details such as state, main degree type, and size. We add 2025 state
-GDP per capita from the <a href="https://www.bea.gov/data/gdp/gdp-state"> Bureau of Economic Analysis (BEA)</a> to compare tuition with each state's
-economy.</p>
+  <p>We combine two public datasets. The U.S. Department of Education's <a href="https://collegescorecard.ed.gov/data/">College Scorecard</a> gives each school's cost, graduate earnings, and debt. Our raw extract had 3,881 schools and 21 attributes. To clean it, we removed schools in U.S. territories and one extreme outlier, Career Networks Institute, whose reported value of about $288,000 was far beyond every other school. That leaves 3,815 colleges: 1,395 public, 1,068 private nonprofit, and 1,352 for-profit. Each school also has descriptive details such as state, main degree type, and size, and we derived three new attributes: debt-to-earnings, payback years, and price tier. We add 2025 state GDP per capita from the <a href="https://www.bea.gov/data/gdp/gdp-state"> Bureau of Economic Analysis (BEA)</a>, calculated as state GDP divided by population, to compare tuition with each state's economy.</p>
   <dl class="terms">
     <dt>Net price</dt><dd>The average yearly cost after grants and scholarships. This is our main cost measure.</dd>
     <dt>In-state tuition</dt><dd>The yearly sticker price of tuition and fees for in-state students, before aid. Used in Charts 4 to 6.</dd>
     <dt>Median earnings</dt><dd>The median salary of former students 10 years after they started at the school.</dd>
     <dt>Median debt</dt><dd>The median federal loan debt students have when they leave the school.</dd>
     <dt>Debt-to-earnings</dt><dd>Median debt divided by median earnings. Lower means debt is easier to manage.</dd>
-    <dt>Payback years</dt><dd>Net price &times; program length (4 years for bachelor's schools, 2 for associate and certificate schools) &divide; median earnings. Roughly, how many years of a graduate's pay it would take to cover the full cost of the degree.</dd>
+    <dt>Payback years</dt><dd>Net price &times; program length (4 years for bachelor's schools, 2 for associate and certificate schools) &divide; median earnings. Roughly, how many years of a graduate's pay it would take to cover the full cost of the degree. This is a simplified comparison: it assumes all pre-tax pay goes toward the cost and ignores interest, taxes, and living costs. The 1.1-year figure above is the median of each school's own payback, so it is lower than a four-year calculation using the overall medians (about 1.6 years), because many schools run two-year programs.</dd>
     <dt>Price tier</dt><dd>Schools split into four equal-sized groups by net price, from lowest to highest.</dd>
     <dt>GDP per capita</dt><dd>Each state's economic output per person in 2025, from the BEA. Used in Chart 5.</dd>
   </dl>
@@ -49,7 +45,7 @@ economy.</p>
 
 <section>
   <h2>The charts</h2>
-  <div class="cards"><a class="card" href="chart1.html"><span class="card-num">Chart 1 · Static</span><span class="card-title">What College Costs, What Graduates Earn, and What They Owe</span><span class="card-text">Box plots of net price, median earnings, and median debt for public, private nonprofit, and for-profit schools.</span></a><a class="card" href="chart2.html"><span class="card-num">Chart 2 · Interactive</span><span class="card-title">Does Paying More Lead to Earning More?</span><span class="card-text">Every school's net price plotted against its graduates' median earnings, with a trend line for each sector.</span></a><a class="card" href="chart3.html"><span class="card-num">Chart 3 · Static</span><span class="card-title">How Long Does It Take to Pay Back College?</span><span class="card-text">Median payback years for each combination of price tier and sector.</span></a><a class="card" href="chart4.html"><span class="card-num">Chart 4 · Interactive</span><span class="card-title">Where Do Colleges Give the Best Value?</span><span class="card-text">A U.S. map of state medians for earnings, in-state tuition, and debt-to-earnings.</span></a><a class="card" href="chart5.html"><span class="card-num">Chart 5 · Interactive</span><span class="card-title">Do Richer States Charge More for In-State Tuition?</span><span class="card-text">Median in-state tuition for five groups of states, from poorest to richest by GDP per capita.</span></a><a class="card" href="chart6.html"><span class="card-num">Chart 6 · Interactive</span><span class="card-title">Best-Value Colleges Within Your Budget</span><span class="card-text">Pick your state, a yearly in-state tuition budget, and a degree type to see the top 15 schools by graduate earnings.</span></a></div>
+  <div class="cards"><a class="card" href="chart1.html"><span class="card-num">Chart 1 · Static</span><span class="card-title">What College Costs, What Graduates Earn, and What They Owe</span><span class="card-text">Box plots of net price, median earnings, and median debt for public, private nonprofit, and for-profit schools.</span></a><a class="card" href="chart2.html"><span class="card-num">Chart 2 · Interactive</span><span class="card-title">Does Paying More Lead to Earning More?</span><span class="card-text">Every school's net price plotted against its graduates' median earnings, with a trend line for each sector.</span></a><a class="card" href="chart3.html"><span class="card-num">Chart 3 · Static</span><span class="card-title">How Long Does It Take to Pay Back College?</span><span class="card-text">Median payback years for each combination of price tier and sector.</span></a><a class="card" href="chart4.html"><span class="card-num">Chart 4 · Interactive</span><span class="card-title">Where Do Colleges Give the Best Value?</span><span class="card-text">A U.S. map of state medians for earnings, in-state tuition, and debt-to-earnings.</span></a><a class="card" href="chart5.html"><span class="card-num">Chart 5 · Interactive</span><span class="card-title">Do Richer States Charge More for In-State Tuition?</span><span class="card-text">Median in-state tuition for five groups of states, from poorest to richest by GDP per capita.</span></a><a class="card" href="chart6.html"><span class="card-num">Chart 6 · Interactive</span><span class="card-title">Top-Earning Colleges Within Your Budget</span><span class="card-text">Pick your state, a yearly in-state tuition budget, and a degree type to see the top 15 schools by graduate earnings.</span></a></div>
 </section>
 
 <section>
